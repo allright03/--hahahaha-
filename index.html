@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123b35">
+  <title>우리의 크리스마스 부산 여행기</title>
+  <style>
+    :root {
+      --pine: #123b35; --pine2: #1d5549; --cream: #fff8e9;
+      --gold: #e8bd68; --red: #a83b42; --ink: #24332e;
+      --muted: #68766f; --paper: rgba(255,255,255,.9);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--ink); font-family: "Pretendard", "Noto Sans KR",
+      "Apple SD Gothic Neo", sans-serif; line-height: 1.65;
+      background:
+        radial-gradient(circle at 10% 8%, rgba(255,255,255,.8) 0 2px, transparent 3px),
+        radial-gradient(circle at 80% 18%, rgba(255,255,255,.75) 0 2px, transparent 3px),
+        radial-gradient(circle at 34% 42%, rgba(255,255,255,.7) 0 1.5px, transparent 3px),
+        linear-gradient(145deg, #eaf2e9, #fff8ec 48%, #e9f0e9);
+      background-size: 160px 160px, 210px 210px, 130px 130px, auto;
+    }
+    a { color: inherit; }
+    .hero {
+      position: relative; overflow: hidden; min-height: 610px; display: grid;
+      place-items: center; padding: 72px 22px 90px; text-align: center; color: white;
+      background:
+        linear-gradient(180deg, rgba(7,34,31,.42), rgba(7,34,31,.82)),
+        radial-gradient(ellipse at 50% 100%, #c44d4c 0 3%, transparent 3.5%),
+        linear-gradient(160deg, #1a594c 0%, #103c37 58%, #092b2c 100%);
+    }
+    .hero::before, .hero::after {
+      content: "✦"; position: absolute; color: #fff2c7; opacity: .8;
+      text-shadow: 0 0 18px #fff; animation: twinkle 2.6s ease-in-out infinite alternate;
+    }
+    .hero::before { top: 17%; left: 13%; font-size: 25px; }
+    .hero::after { top: 28%; right: 15%; font-size: 34px; animation-delay: .8s; }
+    @keyframes twinkle { from { transform: scale(.75); opacity: .45; } to { transform: scale(1.2); opacity: 1; } }
+    .snow { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .snow i { position: absolute; top: -20px; width: 5px; height: 5px; border-radius: 50%; background: white; opacity: .75; animation: fall linear infinite; }
+    @keyframes fall { to { transform: translateY(680px) translateX(35px); } }
+    .hero-content { position: relative; z-index: 1; max-width: 850px; }
+    .eyebrow { color: #f4d99b; letter-spacing: .22em; font-size: .78rem; font-weight: 800; }
+    h1 { margin: 18px 0 14px; font-family: Georgia, "Noto Serif KR", serif; font-size: clamp(2.5rem, 7vw, 5.2rem); line-height: 1.15; letter-spacing: -.055em; }
+    .hero p { margin: 0 auto; max-width: 600px; color: #f3f2e9; font-size: 1.08rem; }
+    .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+    button, .pill-link {
+      border: 0; border-radius: 999px; padding: 12px 20px; font: inherit;
+      font-weight: 800; cursor: pointer; transition: transform .2s, background .2s;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    button:hover, .pill-link:hover { transform: translateY(-2px); }
+    .primary { background: var(--gold); color: #302719; }
+    .ghost { color: white; background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.45); }
+    nav { position: sticky; top: 0; z-index: 5; background: rgba(16,55,49,.94); backdrop-filter: blur(12px); color: white; }
+    nav .nav-inner { max-width: 1100px; margin: auto; display: flex; gap: 22px; justify-content: center; flex-wrap: wrap; padding: 12px 18px; }
+    nav a { text-decoration: none; font-size: .9rem; color: #f7eedb; font-weight: 700; }
+    nav a:hover { color: var(--gold); }
+    main { max-width: 1050px; margin: auto; padding: 25px 20px 80px; }
+    section { padding-top: 66px; scroll-margin-top: 60px; }
+    .section-head { text-align: center; margin-bottom: 28px; }
+    .kicker { color: var(--red); font-weight: 900; font-size: .75rem; letter-spacing: .18em; }
+    h2 { margin: 5px 0 8px; color: var(--pine); font-family: Georgia, "Noto Serif KR", serif; font-size: clamp(1.9rem, 4vw, 2.7rem); }
+    .section-head p { color: var(--muted); margin: 0; }
+    .intro-card { display: grid; grid-template-columns: 1.2fr .8fr; gap: 20px; align-items: stretch; }
+    .card { background: var(--paper); border: 1px solid rgba(18,59,53,.09); border-radius: 22px; padding: 25px; box-shadow: 0 12px 34px rgba(24,55,45,.07); }
+    .quote { background: var(--pine); color: white; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+    .quote .big { color: var(--gold); font-size: 2.1rem; }
+    .quote p { font-family: Georgia, serif; font-size: 1.2rem; margin: 8px 0; }
+    .quote small { color: #d8e4db; }
+    .stats { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+    .stat { flex: 1; min-width: 105px; background: #f6f3e9; border-radius: 15px; padding: 13px; text-align: center; }
+    .stat strong { display: block; color: var(--red); font-size: 1.35rem; }
+    .stat span { font-size: .82rem; color: var(--muted); }
+    .days { display: grid; gap: 18px; }
+    .day { display: grid; grid-template-columns: 155px 1fr; overflow: hidden; padding: 0; }
+    .day-label { background: var(--pine); color: white; padding: 24px 18px; display: flex; flex-direction: column; justify-content: center; }
+    .day-label span { color: var(--gold); font-size: .78rem; font-weight: 800; letter-spacing: .12em; }
+    .day-label strong { font-family: Georgia, serif; font-size: 2rem; }
+    .day-label small { color: #d6e2d9; }
+    .schedule { padding: 22px 25px; }
+    .event { display: grid; grid-template-columns: 75px 1fr; gap: 12px; padding: 11px 0; border-bottom: 1px dashed #d9dfd6; }
+    .event:last-child { border-bottom: 0; }
+    .time { color: var(--red); font-weight: 900; font-size: .9rem; }
+    .event h3 { margin: 0 0 3px; color: var(--pine); font-size: 1rem; }
+    .event p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .tag { display: inline-block; margin-top: 6px; padding: 2px 9px; border-radius: 99px; background: #f4ead5; color: #795b2b; font-size: .73rem; font-weight: 800; }
+    .tips { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+    .tip { background: var(--paper); border-radius: 18px; padding: 20px; border: 1px solid rgba(18,59,53,.08); }
+    .tip .emoji { font-size: 1.8rem; }
+    .tip h3 { color: var(--pine); margin: 8px 0 4px; font-size: 1rem; }
+    .tip p { color: var(--muted); margin: 0; font-size: .88rem; }
+    .checklist { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px 18px; }
+    .checklist label { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: #f7f5ed; border-radius: 12px; cursor: pointer; }
+    .checklist input { accent-color: var(--pine2); width: 18px; height: 18px; }
+    .checklist input:checked + span { text-decoration: line-through; color: #87918a; }
+    .solo { text-align: center; background: linear-gradient(135deg, #fff7e8, #f7e8df); border: 1px solid #f0ddc6; }
+    .solo h2 { color: var(--red); }
+    .solo .cheer { font-size: clamp(1.3rem, 4vw, 2rem); font-weight: 900; color: var(--pine); margin: 12px 0; }
+    .solo p { color: #6b6258; max-width: 650px; margin: auto; }
+    .finale { text-align: center; color: white; background: var(--pine); border-radius: 24px; padding: 36px 22px; margin-top: 65px; }
+    .finale h2 { color: var(--gold); }
+    .finale p { color: #e2e9e2; }
+    footer { text-align: center; color: #68766f; padding: 25px 15px 38px; font-size: .82rem; }
+    .music-note { font-size: .78rem; opacity: .8; margin-top: 9px; }
+    @media (max-width: 700px) {
+      .hero { min-height: 560px; }
+      .intro-card { grid-template-columns: 1fr; }
+      .day { grid-template-columns: 1fr; }
+      .day-label { padding: 15px 20px; flex-direction: row; align-items: baseline; gap: 12px; }
+      .day-label strong { font-size: 1.5rem; }
+      .tips { grid-template-columns: 1fr; }
+      .checklist { grid-template-columns: 1fr; }
+      nav .nav-inner { gap: 13px; }
+      .event { grid-template-columns: 62px 1fr; }
+      .schedule { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero" id="top">
+    <div class="snow" id="snow"></div>
+    <div class="hero-content">
+      <div class="eyebrow">A LITTLE CHRISTMAS GETAWAY · BUSAN</div>
+      <h1>우리의 크리스마스<br>부산 여행기</h1>
+      <p>반짝이는 바다, 따뜻한 맛있는 것들, 그리고 함께라서 더 즐거운 겨울의 2박 3일.</p>
+      <div class="hero-actions">
+        <a class="pill-link primary" href="#plan">🎄 여행 일정 보기</a>
+        <button class="ghost" id="musicBtn" type="button">♫ 캐롤 듣기</button>
+      </div>
+      <div class="music-note" id="musicStatus">버튼을 누르면 경쾌한 크리스마스 캐롤 연주가 시작돼요.</div>
+    </div>
+  </header>
+
+  <nav aria-label="페이지 메뉴">
+    <div class="nav-inner">
+      <a href="#story">여행 소개</a><a href="#plan">2박 3일 일정</a><a href="#tips">부산 여행 팁</a>
+      <a href="#check">준비물</a><a href="#solo">솔로 축하</a>
+    </div>
+  </nav>
+
+  <main>
+    <section id="story">
+      <div class="section-head"><div class="kicker">OUR WINTER STORY</div><h2>올해 크리스마스는 부산에서</h2><p>혼자여도, 함께여도, 어쨌든 신나는 연말 여행!</p></div>
+      <div class="intro-card">
+        <div class="card">
+          <h3 style="color:var(--pine);margin-top:0">🌟 여행의 작은 약속</h3>
+          <p>빡빡한 일정에 쫓기기보다는 부산의 바다와 골목을 천천히 즐기기. 예쁜 풍경을 만나면 사진을 남기고, 맛있는 냄새가 나면 잠깐 멈춰서 먹어보기!</p>
+          <div class="stats">
+            <div class="stat"><strong>2박 3일</strong><span>여행 기간</span></div>
+            <div class="stat"><strong>12.24–12.26</strong><span>추천 일정 · 2026년</span></div>
+            <div class="stat"><strong>BUSAN</strong><span>우리의 목적지</span></div>
+          </div>
+        </div>
+        <div class="card quote"><div class="big">❄ ✧ ❄</div><p>“좋은 사람들과<br>좋은 기억을 만드는 것,<br>그게 최고의 크리스마스!”</p><small>— 우리의 부산 여행 다짐</small></div>
+      </div>
+    </section>
+
+    <section id="plan">
+      <div class="section-head"><div class="kicker">THREE DAYS, ONE CHRISTMAS</div><h2>우리의 2박 3일 여행 일정</h2><p>12월 24일(목)부터 26일(토)까지 · 현지 상황에 따라 유연하게 즐겨요.</p></div>
+      <div class="days">
+        <article class="card day">
+          <div class="day-label"><span>DAY 01</span><strong>12.24</strong><small>부산 도착 & 크리스마스 이브</small></div>
+          <div class="schedule">
+            <div class="event"><div class="time">11:00</div><div><h3>부산 도착, 숙소에 짐 맡기기</h3><p>역이나 터미널에서 이동해 숙소에 짐을 맡기고 가벼운 마음으로 출발!</p><span class="tag">여행 시작</span></div></div>
+            <div class="event"><div class="time">12:30</div><div><h3>남포동·국제시장 먹거리 투어</h3><p>씨앗호떡, 어묵, 분식 등 부산 길거리 음식으로 든든하게 점심.</p><span class="tag">먹방 타임</span></div></div>
+            <div class="event"><div class="time">14:30</div><div><h3>감천문화마을 산책</h3><p>알록달록한 골목과 계단을 구경하고 겨울 감성 사진 남기기.</p><span class="tag">사진 명소</span></div></div>
+            <div class="event"><div class="time">17:30</div><div><h3>광안리 해변 & 광안대교 야경</h3><p>바다를 바라보며 산책하고 크리스마스 이브 분위기 만끽하기.</p><span class="tag">야경 산책</span></div></div>
+            <div class="event"><div class="time">20:00</div><div><h3>이브 저녁 파티</h3><p>맛있는 저녁과 디저트, 서로의 올해를 돌아보는 작은 크리스마스 파티!</p><span class="tag">Merry Christmas Eve</span></div></div>
+          </div>
+        </article>
+        <article class="card day">
+          <div class="day-label"><span>DAY 02</span><strong>12.25</strong><small>크리스마스 당일</small></div>
+          <div class="schedule">
+            <div class="event"><div class="time">09:30</div><div><h3>느긋한 아침 & 브런치</h3><p>늦잠도 여행의 일부! 따뜻한 커피와 빵으로 여유롭게 시작.</p><span class="tag">힐링</span></div></div>
+            <div class="event"><div class="time">11:00</div><div><h3>해운대 해변 산책</h3><p>겨울 바다를 따라 걷고, 크리스마스 기념 단체 사진 찍기.</p><span class="tag">겨울 바다</span></div></div>
+            <div class="event"><div class="time">13:00</div><div><h3>해운대 시장에서 점심</h3><p>따뜻한 국물 요리나 부산 별미를 골라 먹으며 에너지 충전.</p><span class="tag">부산 맛집 탐방</span></div></div>
+            <div class="event"><div class="time">15:00</div><div><h3>해변열차 또는 청사포 산책</h3><p>해안 풍경을 즐기는 코스. 해변열차는 사전 예약과 운행 여부 확인하기.</p><span class="tag">바다 풍경</span></div></div>
+            <div class="event"><div class="time">18:30</div><div><h3>크리스마스 저녁 & 선물 교환</h3><p>작은 선물이나 편지를 준비해 서로에게 전하고 오늘의 추억 저장!</p><span class="tag">Merry Christmas 🎁</span></div></div>
+          </div>
+        </article>
+        <article class="card day">
+          <div class="day-label"><span>DAY 03</span><strong>12.26</strong><small>아쉬운 마지막 날</small></div>
+          <div class="schedule">
+            <div class="event"><div class="time">09:30</div><div><h3>체크아웃 & 짐 보관</h3><p>짐을 정리하고 체크아웃. 코인락커나 숙소 보관 가능 여부 확인.</p><span class="tag">마무리 준비</span></div></div>
+            <div class="event"><div class="time">10:30</div><div><h3>흰여울문화마을 걷기</h3><p>바다를 내려다보는 골목길을 천천히 걷고 마지막 여행 사진 남기기.</p><span class="tag">감성 산책</span></div></div>
+            <div class="event"><div class="time">13:00</div><div><h3>영도 또는 자갈치에서 점심</h3><p>회·해산물이나 취향에 맞는 메뉴로 부산에서의 마지막 식사.</p><span class="tag">마지막 먹방</span></div></div>
+            <div class="event"><div class="time">15:00</div><div><h3>기념품 쇼핑 & 귀가</h3><p>부산 기념품과 간식을 챙기고 다음 여행을 약속하며 집으로!</p><span class="tag">다음에 또 만나</span></div></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="tips">
+      <div class="section-head"><div class="kicker">A FEW GOOD TIPS</div><h2>부산에서 더 즐겁게 노는 법</h2><p>겨울 바다 여행을 위한 소소한 팁</p></div>
+      <div class="tips">
+        <div class="tip"><div class="emoji">🧣</div><h3>따뜻하게 입기</h3><p>바닷바람은 생각보다 차가워요. 목도리, 장갑, 핫팩을 챙기면 산책이 훨씬 편해요.</p></div>
+        <div class="tip"><div class="emoji">🚇</div><h3>이동 시간 여유 두기</h3><p>남포·영도와 해운대·광안리는 거리가 있어요. 대중교통 이동 시간을 넉넉히 잡아요.</p></div>
+        <div class="tip"><div class="emoji">📌</div><h3>운영 정보 확인하기</h3><p>크리스마스 당일 영업 여부, 축제·전시 일정, 해변열차 예약 상황을 출발 전에 확인해요.</p></div>
+      </div>
+    </section>
+
+    <section id="check">
+      <div class="section-head"><div class="kicker">DON'T FORGET</div><h2>크리스마스 여행 준비물</h2><p>챙긴 물건은 체크해서 하나씩 지워봐요.</p></div>
+      <div class="card">
+        <div class="checklist">
+          <label><input type="checkbox"><span>신분증 & 교통카드</span></label>
+          <label><input type="checkbox"><span>휴대폰 & 충전기</span></label>
+          <label><input type="checkbox"><span>보조배터리</span></label>
+          <label><input type="checkbox"><span>두꺼운 외투 & 목도리</span></label>
+          <label><input type="checkbox"><span>장갑 & 핫팩</span></label>
+          <label><input type="checkbox"><span>편한 신발</span></label>
+          <label><input type="checkbox"><span>카메라 & 셀카봉</span></label>
+          <label><input type="checkbox"><span>작은 선물 & 크리스마스 소품</span></label>
+        </div>
+      </div>
+    </section>
+
+    <section id="solo">
+      <div class="card solo">
+        <div style="font-size:2.3rem">🎅🏻 🎄 🥂</div>
+        <div class="kicker">A VERY HAPPY SOLO CHRISTMAS</div>
+        <h2>다들 솔로 크리스마스 축하해!</h2>
+        <div class="cheer">커플만 크리스마스 즐기란 법 있나? 😎</div>
+        <p>솔로라서 더 자유롭고, 친구들과 함께라서 더 신나는 크리스마스!<br>
+        연애 대신 우정, 눈물 대신 웃음, 외로움 대신 부산 바다를 선택한 우리.<br>
+        오늘만큼은 세상에서 가장 당당하고 행복한 솔로들로 보내자!</p>
+        <div style="margin-top:20px;font-weight:900;color:var(--red)">솔로 만세! 우정 만세! 부산 여행 만세! ❤️</div>
+      </div>
+    </section>
+
+    <div class="finale">
+      <div style="font-size:2rem">✨ 🌲 ✨</div>
+      <h2>우리의 겨울은 지금부터!</h2>
+      <p>부산에서 만든 추억은 오래오래 반짝일 거야.<br>모두 따뜻하고 행복한 크리스마스 보내세요!</p>
+      <a class="pill-link primary" href="#top">맨 위로 올라가기 ↑</a>
+    </div>
+  </main>
+  <footer>Made with ♥ for our Busan Christmas trip · 2026</footer>
+
+  <script>
+    // 눈 내리는 효과
+    const snow = document.getElementById('snow');
+    for (let i = 0; i < 42; i++) {
+      const flake = document.createElement('i');
+      flake.style.left = Math.random() * 100 + '%';
+      flake.style.animationDuration = (5 + Math.random() * 8) + 's';
+      flake.style.animationDelay = (-Math.random() * 10) + 's';
+      flake.style.opacity = (0.25 + Math.random() * 0.7).toFixed(2);
+      flake.style.transform = `scale(${0.5 + Math.random() * 1.2})`;
+      snow.appendChild(flake);
+    }
+
+    // 브라우저 오디오로 연주하는 짧은 캐롤 멜로디 (We Wish You a Merry Christmas의 전통 멜로디)
+    let audioContext = null, playing = false, timers = [];
+    const musicBtn = document.getElementById('musicBtn');
+    const musicStatus = document.getElementById('musicStatus');
+    const melody = [
+      ['G4',.32],['C5',.32],['C5',.32],['D5',.32],['C5',.32],['B4',.32],['A4',.55],
+      ['A4',.32],['D5',.32],['D5',.32],['E5',.32],['D5',.32],['C5',.32],['B4',.55],
+      ['B4',.32],['E5',.32],['E5',.32],['F5',.32],['E5',.32],['D5',.32],['C5',.55],
+      ['A4',.32],['G4',.32],['A4',.32],['D5',.32],['B4',.32],['C5',.75]
+    ];
+    const frequencies = {G4:392, A4:440, B4:493.88, C5:523.25, D5:587.33, E5:659.25, F5:698.46};
+    function stopMusic() {
+      timers.forEach(clearTimeout); timers = [];
+      playing = false; musicBtn.textContent = '♫ 캐롤 듣기';
+      musicStatus.textContent = '캐롤을 잠시 멈췄어요. 다시 버튼을 누르면 이어서 들을 수 있어요.';
+      if (audioContext && audioContext.state !== 'closed') audioContext.suspend();
+    }
+    function playMusic() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) { musicStatus.textContent = '이 브라우저에서는 오디오 재생을 지원하지 않아요.'; return; }
+      if (!audioContext) audioContext = new AudioCtx();
+      audioContext.resume();
+      playing = true; musicBtn.textContent = 'Ⅱ 캐롤 멈추기';
+      musicStatus.textContent = '♪ We Wish You a Merry Christmas 멜로디가 흐르는 중!';
+      let start = audioContext.currentTime + .08;
+      let cursor = 0;
+      melody.forEach(([note, duration]) => {
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        osc.type = 'sine'; osc.frequency.value = frequencies[note];
+        gain.gain.setValueAtTime(0, start + cursor);
+        gain.gain.linearRampToValueAtTime(.13, start + cursor + .025);
+        gain.gain.setValueAtTime(.13, start + cursor + duration * .72);
+        gain.gain.exponentialRampToValueAtTime(.001, start + cursor + duration);
+        osc.connect(gain); gain.connect(audioContext.destination);
+        osc.start(start + cursor); osc.stop(start + cursor + duration + .02);
+        cursor += duration + .035;
+      });
+      timers.push(setTimeout(() => {
+        if (playing) { playing = false; musicBtn.textContent = '♫ 다시 듣기'; musicStatus.textContent = '캐롤 한 곡 끝! 따뜻한 크리스마스 보내세요. 🎄'; }
+      }, cursor * 1000 + 200));
+    }
+    musicBtn.addEventListener('click', () => {
+      if (playing) stopMusic(); else playMusic();
+    });
+  </script>
+</body>
+</html>
